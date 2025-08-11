@@ -1,0 +1,612 @@
+INFO 2025-08-07 03:57:19,777 autoreload 4196 6776 Watching for file changes with StatReloader
+INFO 2025-08-07 03:58:39,537 basehttp 4196 12200 "GET /api/news/categories/ HTTP/1.1" 200 2
+INFO 2025-08-07 03:58:39,539 basehttp 4196 10016 "GET /api/news/?category=&search=&page=1 HTTP/1.1" 200 52
+INFO 2025-08-07 03:58:39,554 basehttp 4196 12200 "GET /api/news/categories/ HTTP/1.1" 200 2
+INFO 2025-08-07 03:58:39,575 basehttp 4196 10016 "GET /api/news/?category=&search=&page=1 HTTP/1.1" 200 52
+INFO 2025-08-07 03:58:39,635 basehttp 4196 10016 "GET /api/news/?category=&search=&page=1 HTTP/1.1" 200 52
+INFO 2025-08-07 03:58:39,644 basehttp 4196 12200 "GET /api/news/?category=&search=&page=1 HTTP/1.1" 200 52
+INFO 2025-08-07 03:59:23,504 basehttp 4196 12200 "OPTIONS /api/auth/register/ HTTP/1.1" 200 0
+ERROR 2025-08-07 03:59:28,410 log 4196 12200 Internal Server Error: /api/auth/register/
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: token_blacklist_outstandingtoken
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "E:\Programs\Django\rr\accounts\views.py", line 19, in register
+    refresh = RefreshToken.for_user(user)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\rest_framework_simplejwt\tokens.py", line 344, in for_user
+    OutstandingToken.objects.create(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        user=user,
+        ^^^^^^^^^^
+    ...<3 lines>...
+        expires_at=datetime_from_epoch(exp),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\query.py", line 663, in create
+    obj.save(force_insert=True, using=self.db)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 902, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 1008, in save_base
+    updated = self._save_table(
+        raw,
+    ...<4 lines>...
+        update_fields,
+    )
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 1169, in _save_table
+    results = self._do_insert(
+        cls._base_manager, using, fields, returning_fields, raw
+    )
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 1210, in _do_insert
+    return manager._insert(
+           ~~~~~~~~~~~~~~~^
+        [self],
+        ^^^^^^^
+    ...<3 lines>...
+        raw=raw,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\query.py", line 1868, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\sql\compiler.py", line 1882, in execute_sql
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\backends\sqlite3\base.py", line 360, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such table: token_blacklist_outstandingtoken
+ERROR 2025-08-07 03:59:28,477 basehttp 4196 12200 "POST /api/auth/register/ HTTP/1.1" 500 204560
+INFO 2025-08-07 04:01:25,542 autoreload 4196 6776 E:\Programs\Django\rr\rapidread\settings.py changed, reloading.
+INFO 2025-08-07 04:01:35,305 autoreload 1152 2812 Watching for file changes with StatReloader
+INFO 2025-08-07 04:03:43,951 autoreload 1152 2812 E:\Programs\Django\rr\rapidread\settings.py changed, reloading.
+INFO 2025-08-07 04:03:46,190 autoreload 2744 7480 Watching for file changes with StatReloader
+INFO 2025-08-07 04:06:40,847 autoreload 4528 8256 Watching for file changes with StatReloader
+INFO 2025-08-07 04:07:19,948 basehttp 4528 11748 "POST /api/auth/register/ HTTP/1.1" 201 774
+INFO 2025-08-07 04:07:20,135 basehttp 4528 11748 "OPTIONS /api/news/favorite-news/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,144 basehttp 4528 12752 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,155 basehttp 4528 11748 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,178 basehttp 4528 12752 "OPTIONS /api/news/favorite-news/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,244 basehttp 4528 11748 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,295 basehttp 4528 12752 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:07:20,344 basehttp 4528 11748 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:07:20,422 basehttp 4528 12752 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:07:20,488 basehttp 4528 12752 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:07:20,519 basehttp 4528 7040 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:07:20,535 basehttp 4528 11748 "GET /api/news/categories/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:07:20,561 basehttp 4528 7040 "GET /api/news/categories/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:12:08,258 autoreload 4528 8256 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 04:12:10,578 autoreload 10680 7372 Watching for file changes with StatReloader
+INFO 2025-08-07 04:12:56,308 autoreload 11692 12608 Watching for file changes with StatReloader
+INFO 2025-08-07 04:13:04,591 basehttp 11692 756 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:13:04,593 basehttp 11692 13780 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:13:04,810 basehttp 11692 756 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:13:04,833 basehttp 11692 13780 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:13:04,906 basehttp 11692 13780 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:13:04,912 basehttp 11692 5968 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:13:04,919 basehttp 11692 13780 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:13:04,939 basehttp 11692 5968 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:13:05,311 basehttp 11692 756 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:13:05,325 basehttp 11692 5968 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:13:16,621 basehttp 11692 5968 "POST /api/news/favorites/ HTTP/1.1" 201 73
+INFO 2025-08-07 04:13:16,634 basehttp 11692 5968 "GET /api/news/favorites/ HTTP/1.1" 200 75
+INFO 2025-08-07 04:13:16,660 basehttp 11692 5968 "GET /api/news/favorite-news/ HTTP/1.1" 200 52
+INFO 2025-08-07 04:13:18,845 basehttp 11692 5968 "OPTIONS /api/news/favorites/Politics/remove/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:13:18,889 basehttp 11692 5968 "DELETE /api/news/favorites/Politics/remove/ HTTP/1.1" 204 0
+INFO 2025-08-07 04:13:18,908 basehttp 11692 5968 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:13:18,923 basehttp 11692 5968 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:13:26,843 basehttp 11692 5968 "OPTIONS /api/news/scrape/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:13:37,395 scraper 11692 5968 Found 10 articles in category
+INFO 2025-08-07 04:13:37,396 scraper 11692 5968 Scraping article 1/10: https://scroll.in/article/1085224/russian-oil-imports-what-are-indias-options-as-us-threatens-further-tariffs
+INFO 2025-08-07 04:13:38,989 scraper 11692 5968 Scraping article 2/10: https://scroll.in/article/1084719/pulitzer-prize-for-biography-every-living-thing-charts-the-tension-between-two-types-of-genius
+INFO 2025-08-07 04:13:40,709 scraper 11692 5968 Scraping article 3/10: https://scroll.in/article/1084946/a-history-of-cheese-an-ingredient-that-was-used-in-recipes-in-the-oldest-cookbook-in-the-world
+INFO 2025-08-07 04:13:42,386 scraper 11692 5968 Scraping article 4/10: https://scroll.in/article/1085281/intertidal-by-yuvan-aves-makes-the-shortlist-for-the-2025-wainwright-prize-for-nature-writing
+INFO 2025-08-07 04:13:43,912 scraper 11692 5968 Scraping article 5/10: https://scroll.in/article/1085247/how-social-media-broke-reservations-for-brahmin-men-in-reciting-hindu-scriptures
+INFO 2025-08-07 04:13:45,818 scraper 11692 5968 Scraping article 6/10: https://scroll.in/article/1085173/technology-can-bridge-distance-in-love-but-not-without-some-effects
+INFO 2025-08-07 04:13:47,427 scraper 11692 5968 Scraping article 7/10: https://scroll.in/article/1084949/how-separate-lifts-in-mumbai-highrises-sustain-caste-prejudice-in-the-city
+INFO 2025-08-07 04:13:49,434 scraper 11692 5968 Scraping article 8/10: https://scroll.in/article/1085033/why-is-love-a-positive-emotion-as-well-as-a-negative-force-a-new-book-attempts-some-answers
+INFO 2025-08-07 04:13:51,103 scraper 11692 5968 Scraping article 9/10: https://scroll.in/article/1084842/dakkebali-sarpam-thullal-jaagar-how-these-indian-folk-dance-rituals-worship-serpent-deities
+INFO 2025-08-07 04:13:52,703 scraper 11692 5968 Scraping article 10/10: https://scroll.in/article/1085171/is-the-bangladesh-nationalist-party-being-co-opted-into-the-regime-it-denounced
+INFO 2025-08-07 04:13:54,287 scraper 11692 5968 Successfully scraped 10 articles from Politics
+ERROR 2025-08-07 04:13:55,101 summarizer 11692 5968 Error initializing summarization model: name 'torch' is not defined
+ERROR 2025-08-07 04:13:55,678 summarizer 11692 5968 Error initializing fallback model: name 'torch' is not defined
+ERROR 2025-08-07 04:13:55,678 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,688 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,700 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,710 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,718 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,728 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,736 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,747 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,755 summarizer 11692 5968 Summarization model not available
+ERROR 2025-08-07 04:13:55,766 summarizer 11692 5968 Summarization model not available
+INFO 2025-08-07 04:13:55,777 basehttp 11692 5968 "POST /api/news/scrape/ HTTP/1.1" 200 1008
+INFO 2025-08-07 04:13:55,792 basehttp 11692 5968 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:14:16,261 basehttp 11692 5968 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:14:16,284 basehttp 11692 756 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:14:16,355 basehttp 11692 13780 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:14:16,356 basehttp 11692 5968 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:14:16,357 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:14:16,385 basehttp 11692 5968 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:14:16,390 basehttp 11692 13780 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:14:16,416 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:14:25,276 scraper 11692 756 Found 9 articles in category
+INFO 2025-08-07 04:14:25,277 scraper 11692 756 Scraping article 1/9: https://scroll.in/article/1085224/russian-oil-imports-what-are-indias-options-as-us-threatens-further-tariffs
+INFO 2025-08-07 04:14:26,853 scraper 11692 756 Scraping article 2/9: https://scroll.in/article/1084719/pulitzer-prize-for-biography-every-living-thing-charts-the-tension-between-two-types-of-genius
+INFO 2025-08-07 04:14:28,590 scraper 11692 756 Scraping article 3/9: https://scroll.in/article/1084946/a-history-of-cheese-an-ingredient-that-was-used-in-recipes-in-the-oldest-cookbook-in-the-world
+INFO 2025-08-07 04:14:30,143 scraper 11692 756 Scraping article 4/9: https://scroll.in/article/1085281/intertidal-by-yuvan-aves-makes-the-shortlist-for-the-2025-wainwright-prize-for-nature-writing
+INFO 2025-08-07 04:14:31,760 scraper 11692 756 Scraping article 5/9: https://scroll.in/article/1085247/how-social-media-broke-reservations-for-brahmin-men-in-reciting-hindu-scriptures
+INFO 2025-08-07 04:14:33,320 scraper 11692 756 Scraping article 6/9: https://scroll.in/article/1085173/technology-can-bridge-distance-in-love-but-not-without-some-effects
+INFO 2025-08-07 04:14:35,180 scraper 11692 756 Scraping article 7/9: https://scroll.in/article/1084949/how-separate-lifts-in-mumbai-highrises-sustain-caste-prejudice-in-the-city
+INFO 2025-08-07 04:14:36,773 scraper 11692 756 Scraping article 8/9: https://scroll.in/article/1085033/why-is-love-a-positive-emotion-as-well-as-a-negative-force-a-new-book-attempts-some-answers
+INFO 2025-08-07 04:14:38,611 scraper 11692 756 Scraping article 9/9: https://scroll.in/article/1084842/dakkebali-sarpam-thullal-jaagar-how-these-indian-folk-dance-rituals-worship-serpent-deities
+INFO 2025-08-07 04:14:40,211 scraper 11692 756 Successfully scraped 9 articles from India
+ERROR 2025-08-07 04:14:40,219 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,256 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,288 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,299 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,311 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,324 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,338 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,350 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:14:40,359 summarizer 11692 756 Summarization model not available
+INFO 2025-08-07 04:14:40,370 basehttp 11692 756 "POST /api/news/scrape/ HTTP/1.1" 200 917
+INFO 2025-08-07 04:14:40,385 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:14:52,128 basehttp 11692 756 "POST /api/news/favorites/ HTTP/1.1" 201 73
+INFO 2025-08-07 04:14:52,142 basehttp 11692 756 "GET /api/news/favorites/ HTTP/1.1" 200 75
+INFO 2025-08-07 04:14:52,171 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 5529
+INFO 2025-08-07 04:15:03,319 basehttp 11692 756 "DELETE /api/news/favorites/Politics/remove/ HTTP/1.1" 204 0
+INFO 2025-08-07 04:15:03,332 basehttp 11692 756 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 04:15:03,348 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 53
+INFO 2025-08-07 04:15:07,663 basehttp 11692 756 "POST /api/news/favorites/ HTTP/1.1" 201 71
+INFO 2025-08-07 04:15:07,674 basehttp 11692 756 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 04:15:07,692 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 52
+INFO 2025-08-07 04:15:20,501 scraper 11692 756 Found 9 articles in category
+INFO 2025-08-07 04:15:20,502 scraper 11692 756 Scraping article 1/9: https://scroll.in/article/1085224/russian-oil-imports-what-are-indias-options-as-us-threatens-further-tariffs
+INFO 2025-08-07 04:15:22,072 scraper 11692 756 Scraping article 2/9: https://scroll.in/article/1084719/pulitzer-prize-for-biography-every-living-thing-charts-the-tension-between-two-types-of-genius
+INFO 2025-08-07 04:15:23,686 scraper 11692 756 Scraping article 3/9: https://scroll.in/article/1084946/a-history-of-cheese-an-ingredient-that-was-used-in-recipes-in-the-oldest-cookbook-in-the-world
+INFO 2025-08-07 04:15:25,231 scraper 11692 756 Scraping article 4/9: https://scroll.in/article/1085281/intertidal-by-yuvan-aves-makes-the-shortlist-for-the-2025-wainwright-prize-for-nature-writing
+INFO 2025-08-07 04:15:26,880 scraper 11692 756 Scraping article 5/9: https://scroll.in/article/1085247/how-social-media-broke-reservations-for-brahmin-men-in-reciting-hindu-scriptures
+INFO 2025-08-07 04:15:28,852 scraper 11692 756 Scraping article 6/9: https://scroll.in/article/1085173/technology-can-bridge-distance-in-love-but-not-without-some-effects
+INFO 2025-08-07 04:15:30,628 scraper 11692 756 Scraping article 7/9: https://scroll.in/article/1084949/how-separate-lifts-in-mumbai-highrises-sustain-caste-prejudice-in-the-city
+INFO 2025-08-07 04:15:32,268 scraper 11692 756 Scraping article 8/9: https://scroll.in/article/1085033/why-is-love-a-positive-emotion-as-well-as-a-negative-force-a-new-book-attempts-some-answers
+INFO 2025-08-07 04:15:33,888 scraper 11692 756 Scraping article 9/9: https://scroll.in/article/1084842/dakkebali-sarpam-thullal-jaagar-how-these-indian-folk-dance-rituals-worship-serpent-deities
+INFO 2025-08-07 04:15:35,461 scraper 11692 756 Successfully scraped 9 articles from Latest
+ERROR 2025-08-07 04:15:35,465 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,480 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,495 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,509 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,516 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,528 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,560 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,573 summarizer 11692 756 Summarization model not available
+ERROR 2025-08-07 04:15:35,582 summarizer 11692 756 Summarization model not available
+INFO 2025-08-07 04:15:35,593 basehttp 11692 756 "POST /api/news/scrape/ HTTP/1.1" 200 919
+INFO 2025-08-07 04:15:35,615 basehttp 11692 756 "GET /api/news/favorite-news/ HTTP/1.1" 200 4855
+INFO 2025-08-07 04:48:39,646 basehttp 11692 13128 "OPTIONS /api/news/26/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:48:39,650 basehttp 11692 14212 "OPTIONS /api/news/26/ HTTP/1.1" 200 0
+INFO 2025-08-07 04:48:39,684 basehttp 11692 14212 "GET /api/news/26/ HTTP/1.1" 200 20734
+INFO 2025-08-07 04:48:39,715 basehttp 11692 13128 "GET /api/news/26/ HTTP/1.1" 200 20734
+INFO 2025-08-07 04:49:05,904 basehttp 11692 14212 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:49:05,912 basehttp 11692 7276 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 04:49:05,928 basehttp 11692 14212 "GET /api/news/categories/ HTTP/1.1" 200 354
+INFO 2025-08-07 04:49:05,939 basehttp 11692 13128 "GET /api/news/favorite-news/ HTTP/1.1" 200 4855
+INFO 2025-08-07 04:49:05,947 basehttp 11692 7276 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 04:49:05,971 basehttp 11692 14212 "GET /api/news/favorite-news/ HTTP/1.1" 200 4855
+INFO 2025-08-07 04:52:08,067 autoreload 11692 12608 E:\Programs\Django\rr\news\apps.py changed, reloading.
+INFO 2025-08-07 04:52:11,459 autoreload 14616 14108 Watching for file changes with StatReloader
+INFO 2025-08-07 04:52:16,572 autoreload 14616 14108 E:\Programs\Django\rr\news\apps.py changed, reloading.
+INFO 2025-08-07 04:52:18,595 autoreload 7312 6336 Watching for file changes with StatReloader
+INFO 2025-08-07 04:52:51,581 autoreload 7312 6336 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 04:52:54,834 autoreload 4920 8724 Watching for file changes with StatReloader
+INFO 2025-08-07 04:53:09,764 autoreload 4920 8724 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 04:53:16,795 autoreload 14516 3784 Watching for file changes with StatReloader
+INFO 2025-08-07 04:53:25,005 autoreload 14516 3784 E:\Programs\Django\rr\news\urls.py changed, reloading.
+INFO 2025-08-07 04:53:27,178 autoreload 4104 14924 Watching for file changes with StatReloader
+INFO 2025-08-07 04:56:53,343 autoreload 14240 4548 Watching for file changes with StatReloader
+INFO 2025-08-07 04:57:46,617 basehttp 14240 15348 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:57:46,628 basehttp 14240 12384 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 04:57:46,709 basehttp 14240 12384 "GET /api/news/favorite-news/ HTTP/1.1" 200 4855
+INFO 2025-08-07 04:57:46,725 basehttp 14240 12384 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 04:57:46,761 basehttp 14240 12384 "GET /api/news/favorite-news/ HTTP/1.1" 200 4855
+INFO 2025-08-07 04:57:46,778 basehttp 14240 12384 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 04:57:47,053 basehttp 14240 15348 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 04:57:47,076 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:01:08,316 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:01:08,354 basehttp 14240 12384 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:01:08,407 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:01:08,685 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:08,693 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:08,757 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:08,762 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:08,786 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:08,788 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:08,821 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:08,823 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:08,875 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:08,888 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:01:08,919 basehttp 14240 12384 "OPTIONS /api/news/ HTTP/1.1" 200 0
+INFO 2025-08-07 05:01:08,971 basehttp 14240 12384 "GET /api/news/ HTTP/1.1" 200 10654
+INFO 2025-08-07 05:01:31,830 basehttp 14240 12384 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:01:31,883 basehttp 14240 12384 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:01:31,950 basehttp 14240 15348 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:01:32,026 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:01:32,034 basehttp 14240 15348 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:01:32,056 basehttp 14240 15348 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:01:32,098 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:01:32,129 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,132 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,153 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,158 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:01:32,164 basehttp 14240 15348 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:01:32,185 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,199 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,200 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,201 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,225 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,235 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,236 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,237 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,261 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,277 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,279 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,283 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,307 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:01:32,314 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:01:32,336 log 14240 15348 Not Found: /api/news/scrape/
+INFO 2025-08-07 05:01:32,351 basehttp 14240 12384 "GET /api/news/ HTTP/1.1" 200 10654
+WARNING 2025-08-07 05:01:32,394 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:01:32,520 basehttp 14240 15348 "GET /api/news/ HTTP/1.1" 200 10654
+INFO 2025-08-07 05:01:52,940 basehttp 14240 15348 "OPTIONS /api/news/favorites/Latest/remove/ HTTP/1.1" 200 0
+WARNING 2025-08-07 05:01:52,959 log 14240 15348 Not Found: /api/news/favorites/Latest/remove/
+WARNING 2025-08-07 05:01:52,960 basehttp 14240 15348 "DELETE /api/news/favorites/Latest/remove/ HTTP/1.1" 404 3818
+INFO 2025-08-07 05:01:52,973 basehttp 14240 15348 "OPTIONS /api/news/?category=Science+and+Technology HTTP/1.1" 200 0
+INFO 2025-08-07 05:01:52,996 basehttp 14240 15348 "GET /api/news/?category=Science+and+Technology HTTP/1.1" 200 52
+WARNING 2025-08-07 05:02:01,612 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:02:01,613 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:02:07,616 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:02:07,622 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:02:10,169 log 14240 15348 Not Found: /api/news/favorites/Latest/remove/
+WARNING 2025-08-07 05:02:10,172 basehttp 14240 15348 "DELETE /api/news/favorites/Latest/remove/ HTTP/1.1" 404 3818
+INFO 2025-08-07 05:02:10,191 basehttp 14240 15348 "OPTIONS /api/news/?category=Business+and+Economy HTTP/1.1" 200 0
+INFO 2025-08-07 05:02:10,207 basehttp 14240 15348 "GET /api/news/?category=Business+and+Economy HTTP/1.1" 200 52
+WARNING 2025-08-07 05:02:17,616 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:02:17,617 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:02:26,853 basehttp 14240 15348 "GET /api/news/?category=Business+and+Economy HTTP/1.1" 200 52
+INFO 2025-08-07 05:06:12,268 basehttp 14240 15348 "OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+WARNING 2025-08-07 05:06:12,279 log 14240 15348 Bad Request: /api/auth/logout/
+WARNING 2025-08-07 05:06:12,280 basehttp 14240 15348 "POST /api/auth/logout/ HTTP/1.1" 400 25
+INFO 2025-08-07 05:06:14,467 basehttp 14240 15348 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-08-07 05:06:17,565 basehttp 14240 15348 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 05:06:17,717 basehttp 14240 15348 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:06:17,756 basehttp 14240 15348 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:06:17,764 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:06:17,811 basehttp 14240 15348 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:06:17,843 log 14240 15348 Not Found: /api/news/scrape/
+INFO 2025-08-07 05:06:17,847 basehttp 14240 12384 "GET /api/news/favorites/ HTTP/1.1" 200 73
+WARNING 2025-08-07 05:06:17,847 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:17,882 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:17,895 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:17,927 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:17,952 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:06:17,961 basehttp 14240 12384 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:06:18,037 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,041 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:18,054 log 14240 12384 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,078 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,079 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:18,079 basehttp 14240 12384 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:18,103 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,113 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:06:18,152 basehttp 14240 12384 "GET /api/news/ HTTP/1.1" 200 10654
+WARNING 2025-08-07 05:06:18,193 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,307 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:18,429 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,501 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:18,675 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:18,690 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+INFO 2025-08-07 05:06:18,720 basehttp 14240 15348 "GET /api/news/ HTTP/1.1" 200 10654
+WARNING 2025-08-07 05:06:24,659 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:24,661 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:27,226 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:27,227 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:28,556 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:28,575 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:06:30,458 log 14240 15348 Not Found: /api/news/favorites/Latest/remove/
+WARNING 2025-08-07 05:06:30,513 basehttp 14240 15348 "DELETE /api/news/favorites/Latest/remove/ HTTP/1.1" 404 3818
+INFO 2025-08-07 05:06:30,543 basehttp 14240 15348 "GET /api/news/?category=Science+and+Technology HTTP/1.1" 200 52
+WARNING 2025-08-07 05:06:32,045 log 14240 15348 Not Found: /api/news/scrape/
+WARNING 2025-08-07 05:06:32,054 basehttp 14240 15348 "POST /api/news/scrape/ HTTP/1.1" 404 3765
+WARNING 2025-08-07 05:09:25,573 log 14240 15348 Not Found: /api/news/favorites/Latest/remove/
+WARNING 2025-08-07 05:09:25,620 basehttp 14240 15348 "DELETE /api/news/favorites/Latest/remove/ HTTP/1.1" 404 3818
+INFO 2025-08-07 05:09:25,710 basehttp 14240 15348 "OPTIONS /api/news/?category=Politics HTTP/1.1" 200 0
+INFO 2025-08-07 05:09:25,778 basehttp 14240 15348 "GET /api/news/?category=Politics HTTP/1.1" 200 5529
+INFO 2025-08-07 05:15:53,778 autoreload 14240 4548 E:\Programs\Django\rr\news\urls.py changed, reloading.
+INFO 2025-08-07 05:15:57,818 autoreload 14540 9912 Watching for file changes with StatReloader
+INFO 2025-08-07 05:17:01,091 autoreload 14540 9912 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 05:17:05,188 autoreload 9884 12432 Watching for file changes with StatReloader
+INFO 2025-08-07 05:17:33,310 autoreload 9884 12432 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 05:17:36,402 autoreload 2616 15000 Watching for file changes with StatReloader
+INFO 2025-08-07 05:18:06,755 autoreload 2616 15000 E:\Programs\Django\rr\news\urls.py changed, reloading.
+INFO 2025-08-07 05:18:10,288 autoreload 14044 2232 Watching for file changes with StatReloader
+INFO 2025-08-07 05:19:21,771 basehttp 14044 12916 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:19:21,859 basehttp 14044 12916 "OPTIONS /api/news/?category=Latest HTTP/1.1" 200 0
+INFO 2025-08-07 05:19:21,999 basehttp 14044 12916 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:19:22,285 basehttp 14044 15024 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:21:49,353 basehttp 14044 15024 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:21:49,384 basehttp 14044 12916 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:21:49,507 basehttp 14044 15024 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:21:49,535 basehttp 14044 12916 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:21:49,564 basehttp 14044 15024 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:21:49,585 basehttp 14044 12916 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:21:49,733 basehttp 14044 15024 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:21:49,757 basehttp 14044 12916 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+WARNING 2025-08-07 05:21:56,506 log 14044 12916 Bad Request: /api/auth/logout/
+WARNING 2025-08-07 05:21:56,530 basehttp 14044 12916 "POST /api/auth/logout/ HTTP/1.1" 400 25
+INFO 2025-08-07 05:22:02,040 basehttp 14044 12916 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 05:22:02,154 basehttp 14044 15024 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:22:02,183 basehttp 14044 2588 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:22:02,196 basehttp 14044 15024 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:22:02,198 basehttp 14044 12916 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:22:02,234 basehttp 14044 2588 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:22:02,249 basehttp 14044 12916 "GET /api/news/categories/ HTTP/1.1" 200 355
+WARNING 2025-08-07 05:22:40,526 log 14044 2588 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 05:22:40,527 basehttp 14044 2588 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 05:24:47,841 basehttp 14044 10176 "OPTIONS /api/news/28/ HTTP/1.1" 200 0
+INFO 2025-08-07 05:24:47,843 basehttp 14044 14560 "OPTIONS /api/news/28/ HTTP/1.1" 200 0
+WARNING 2025-08-07 05:24:47,971 log 14044 14560 Not Found: /api/news/28/
+WARNING 2025-08-07 05:24:47,973 basehttp 14044 14560 "GET /api/news/28/ HTTP/1.1" 404 4048
+WARNING 2025-08-07 05:24:47,991 log 14044 10176 Not Found: /api/news/28/
+WARNING 2025-08-07 05:24:47,998 basehttp 14044 10176 "GET /api/news/28/ HTTP/1.1" 404 4048
+INFO 2025-08-07 05:24:50,067 basehttp 14044 14560 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:24:50,095 basehttp 14044 15268 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:24:50,103 basehttp 14044 10176 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:24:50,118 basehttp 14044 14560 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:24:50,149 basehttp 14044 10176 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:24:50,155 basehttp 14044 15268 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:24:54,829 basehttp 14044 15268 "OPTIONS /api/news/22/ HTTP/1.1" 200 0
+INFO 2025-08-07 05:24:54,830 basehttp 14044 10176 "OPTIONS /api/news/22/ HTTP/1.1" 200 0
+WARNING 2025-08-07 05:24:54,851 log 14044 10176 Not Found: /api/news/22/
+WARNING 2025-08-07 05:24:54,854 basehttp 14044 10176 "GET /api/news/22/ HTTP/1.1" 404 4048
+WARNING 2025-08-07 05:24:54,878 log 14044 15268 Not Found: /api/news/22/
+WARNING 2025-08-07 05:24:54,925 basehttp 14044 15268 "GET /api/news/22/ HTTP/1.1" 404 4048
+INFO 2025-08-07 05:26:28,269 basehttp 14044 10176 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:26:28,282 basehttp 14044 15268 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:26:28,297 basehttp 14044 14560 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:26:28,405 basehttp 14044 15268 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:26:28,438 basehttp 14044 10176 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:26:28,474 basehttp 14044 14560 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:28:41,444 basehttp 14044 10176 "OPTIONS /api/news/25/ HTTP/1.1" 200 0
+INFO 2025-08-07 05:28:41,444 basehttp 14044 14560 "OPTIONS /api/news/25/ HTTP/1.1" 200 0
+WARNING 2025-08-07 05:28:41,477 log 14044 10176 Not Found: /api/news/25/
+WARNING 2025-08-07 05:28:41,487 basehttp 14044 10176 "GET /api/news/25/ HTTP/1.1" 404 4048
+WARNING 2025-08-07 05:28:41,512 log 14044 14560 Not Found: /api/news/25/
+WARNING 2025-08-07 05:28:41,520 basehttp 14044 14560 "GET /api/news/25/ HTTP/1.1" 404 4048
+INFO 2025-08-07 05:28:43,422 basehttp 14044 10176 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:28:43,444 basehttp 14044 14560 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:28:43,453 basehttp 14044 15268 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:28:43,477 basehttp 14044 10176 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:28:43,508 basehttp 14044 15268 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:28:43,536 basehttp 14044 14560 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:31:01,004 autoreload 14044 2232 E:\Programs\Django\rr\news\views.py changed, reloading.
+INFO 2025-08-07 05:31:03,756 autoreload 4368 8356 Watching for file changes with StatReloader
+INFO 2025-08-07 05:31:27,419 autoreload 4368 8356 E:\Programs\Django\rr\news\urls.py changed, reloading.
+INFO 2025-08-07 05:31:29,222 autoreload 2720 13980 Watching for file changes with StatReloader
+WARNING 2025-08-07 05:34:09,958 log 2720 6524 Bad Request: /api/auth/logout/
+WARNING 2025-08-07 05:34:09,959 basehttp 2720 6524 "POST /api/auth/logout/ HTTP/1.1" 400 25
+INFO 2025-08-07 05:34:13,346 basehttp 2720 6524 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 05:34:13,473 basehttp 2720 444 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:13,486 basehttp 2720 444 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:13,514 basehttp 2720 444 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:34:13,542 basehttp 2720 444 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:34:13,800 basehttp 2720 6524 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:34:13,825 basehttp 2720 444 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:34:22,666 basehttp 2720 444 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:34:22,714 basehttp 2720 6524 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:34:22,784 basehttp 2720 444 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:22,796 basehttp 2720 6524 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:34:22,801 basehttp 2720 7588 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:22,822 basehttp 2720 444 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:34:22,848 basehttp 2720 6524 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:34:22,879 basehttp 2720 444 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+WARNING 2025-08-07 05:34:27,446 log 2720 444 Bad Request: /api/auth/logout/
+WARNING 2025-08-07 05:34:27,447 basehttp 2720 444 "POST /api/auth/logout/ HTTP/1.1" 400 25
+INFO 2025-08-07 05:34:32,113 basehttp 2720 444 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 05:34:32,199 basehttp 2720 6524 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:32,222 basehttp 2720 7588 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:34:32,224 basehttp 2720 444 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:34:32,235 basehttp 2720 6524 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:34:32,270 basehttp 2720 444 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:34:32,272 basehttp 2720 7588 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:35:15,030 autoreload 2720 13980 E:\Programs\Django\rr\accounts\views.py changed, reloading.
+INFO 2025-08-07 05:35:18,560 autoreload 13912 12084 Watching for file changes with StatReloader
+INFO 2025-08-07 05:38:44,632 basehttp 13912 9088 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:38:44,640 basehttp 13912 9088 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:38:44,871 basehttp 13912 5808 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:38:44,906 basehttp 13912 5808 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:38:44,932 basehttp 13912 5808 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:38:44,959 basehttp 13912 5808 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:38:44,968 basehttp 13912 9088 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:38:44,989 basehttp 13912 5808 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:44:11,832 autoreload 12764 4804 Watching for file changes with StatReloader
+INFO 2025-08-07 05:44:21,289 basehttp 12764 4548 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:44:21,300 basehttp 12764 4548 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:44:21,511 basehttp 12764 8708 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:44:21,527 basehttp 12764 8708 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:44:21,557 basehttp 12764 8708 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:44:21,586 basehttp 12764 8708 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:44:21,592 basehttp 12764 4548 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:44:21,618 basehttp 12764 8708 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:44:25,238 basehttp 12764 8708 "POST /api/auth/logout/ HTTP/1.1" 200 31
+INFO 2025-08-07 05:44:29,040 basehttp 12764 8708 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 05:44:29,140 basehttp 12764 4548 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:44:29,140 basehttp 12764 8708 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:44:29,163 basehttp 12764 4548 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:44:29,179 basehttp 12764 14388 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:44:29,200 basehttp 12764 4548 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:44:29,210 basehttp 12764 8708 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:44:35,519 views 12764 8708 Scraping news for category: Latest
+INFO 2025-08-07 05:44:35,522 basehttp 12764 8708 "POST /api/news/scrape/ HTTP/1.1" 200 96
+INFO 2025-08-07 05:44:35,545 basehttp 12764 8708 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:45:32,133 basehttp 12764 8708 "GET /api/news/?category=Politics HTTP/1.1" 200 5529
+WARNING 2025-08-07 05:45:44,371 log 12764 8708 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 05:45:44,372 basehttp 12764 8708 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 05:45:51,367 basehttp 12764 8708 "GET /api/news/?category=Science+and+Technology HTTP/1.1" 200 52
+INFO 2025-08-07 05:45:55,136 views 12764 8708 Scraping news for category: Science and Technology
+INFO 2025-08-07 05:45:55,140 basehttp 12764 8708 "POST /api/news/scrape/ HTTP/1.1" 200 128
+INFO 2025-08-07 05:45:55,153 basehttp 12764 8708 "GET /api/news/?category=Science+and+Technology HTTP/1.1" 200 52
+INFO 2025-08-07 05:47:02,998 autoreload 12764 4804 E:\Programs\Django\rr\accounts\models.py changed, reloading.
+INFO 2025-08-07 05:47:19,878 autoreload 14100 14976 Watching for file changes with StatReloader
+INFO 2025-08-07 05:47:29,411 basehttp 14100 11396 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:47:29,421 basehttp 14100 11396 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 05:47:29,537 basehttp 14100 15224 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:47:29,550 basehttp 14100 15224 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 05:47:29,677 basehttp 14100 15224 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:47:29,712 basehttp 14100 15224 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:47:29,915 basehttp 14100 11396 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:47:29,965 basehttp 14100 15224 "GET /api/news/categories/ HTTP/1.1" 200 355
+INFO 2025-08-07 05:48:13,617 views 14100 15224 Scraping news for category: Latest
+INFO 2025-08-07 05:48:13,619 basehttp 14100 15224 "POST /api/news/scrape/ HTTP/1.1" 200 96
+INFO 2025-08-07 05:48:13,640 basehttp 14100 15224 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 05:48:30,836 basehttp 14100 15224 "OPTIONS /api/news/?category=Film+and+TV HTTP/1.1" 200 0
+INFO 2025-08-07 05:48:30,850 basehttp 14100 15224 "GET /api/news/?category=Film+and+TV HTTP/1.1" 200 52
+INFO 2025-08-07 05:57:25,614 autoreload 14100 14976 E:\Programs\Django\rr\news\signals.py changed, reloading.
+INFO 2025-08-07 05:57:27,540 autoreload 11548 11244 Watching for file changes with StatReloader
+INFO 2025-08-07 05:57:47,195 autoreload 11548 11244 E:\Programs\Django\rr\news\apps.py changed, reloading.
+INFO 2025-08-07 05:57:49,041 autoreload 16268 3484 Watching for file changes with StatReloader
+INFO 2025-08-07 06:11:47,575 autoreload 5448 5760 Watching for file changes with StatReloader
+INFO 2025-08-07 06:11:57,737 basehttp 5448 15512 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 06:11:57,748 basehttp 5448 15512 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 06:11:57,799 basehttp 5448 15512 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 06:11:57,800 basehttp 5448 11628 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 06:11:57,808 basehttp 5448 15512 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 06:11:57,822 basehttp 5448 11628 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 06:11:57,850 basehttp 5448 15512 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 06:11:57,863 basehttp 5448 15512 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 06:11:57,900 basehttp 5448 15512 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 06:11:57,914 basehttp 5448 15512 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 06:11:58,128 basehttp 5448 11628 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 06:11:58,145 basehttp 5448 15512 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 06:12:09,883 basehttp 5448 15512 "OPTIONS /api/news/?category=Culture HTTP/1.1" 200 0
+INFO 2025-08-07 06:12:09,896 basehttp 5448 15512 "GET /api/news/?category=Culture HTTP/1.1" 200 52
+WARNING 2025-08-07 06:12:09,918 log 5448 15512 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 06:12:09,919 basehttp 5448 15512 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 06:12:18,440 basehttp 5448 15512 "POST /api/auth/logout/ HTTP/1.1" 200 31
+INFO 2025-08-07 06:12:21,304 basehttp 5448 15512 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 06:12:21,370 basehttp 5448 11628 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 06:12:21,389 basehttp 5448 8536 "GET /api/news/favorites/ HTTP/1.1" 200 73
+INFO 2025-08-07 06:12:21,401 basehttp 5448 11628 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 06:12:21,407 basehttp 5448 15512 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 06:12:21,423 basehttp 5448 8536 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+INFO 2025-08-07 06:12:21,443 basehttp 5448 11628 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 06:12:29,073 basehttp 5448 11628 "OPTIONS /api/news/?category=Sports HTTP/1.1" 200 0
+INFO 2025-08-07 06:12:29,083 basehttp 5448 11628 "GET /api/news/?category=Sports HTTP/1.1" 200 52
+WARNING 2025-08-07 06:12:29,092 log 5448 11628 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 06:12:29,093 basehttp 5448 11628 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 06:12:54,203 basehttp 5448 11628 "DELETE /api/news/favorites/Latest/remove/ HTTP/1.1" 200 43
+INFO 2025-08-07 06:12:54,218 basehttp 5448 11628 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 06:13:01,086 basehttp 5448 11628 "GET /api/news/?category=Latest HTTP/1.1" 200 4855
+WARNING 2025-08-07 06:13:01,095 log 5448 11628 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 06:13:01,096 basehttp 5448 11628 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 09:16:52,959 basehttp 5448 12640 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:16:52,960 basehttp 5448 15004 "OPTIONS /api/auth/profile/ HTTP/1.1" 200 0
+WARNING 2025-08-07 09:16:52,967 log 5448 12640 Unauthorized: /api/auth/profile/
+WARNING 2025-08-07 09:16:52,969 basehttp 5448 12640 "GET /api/auth/profile/ HTTP/1.1" 401 172
+WARNING 2025-08-07 09:16:52,979 log 5448 12640 Unauthorized: /api/auth/profile/
+INFO 2025-08-07 09:16:52,982 basehttp 5448 15004 "OPTIONS /api/auth/token/refresh/ HTTP/1.1" 200 0
+WARNING 2025-08-07 09:16:52,999 basehttp 5448 12640 "GET /api/auth/profile/ HTTP/1.1" 401 172
+INFO 2025-08-07 09:16:53,018 basehttp 5448 15004 "POST /api/auth/token/refresh/ HTTP/1.1" 200 244
+INFO 2025-08-07 09:16:53,050 basehttp 5448 15004 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 09:16:53,052 basehttp 5448 12640 "POST /api/auth/token/refresh/ HTTP/1.1" 200 244
+INFO 2025-08-07 09:16:53,088 basehttp 5448 12640 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 09:16:53,125 basehttp 5448 15004 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:16:53,138 basehttp 5448 12640 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:16:53,185 basehttp 5448 15004 "OPTIONS /api/news/categories/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:16:53,188 basehttp 5448 12640 "OPTIONS /api/news/favorites/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:16:53,202 basehttp 5448 15004 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:16:53,235 basehttp 5448 16160 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:16:53,271 basehttp 5448 12640 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:16:53,305 basehttp 5448 16160 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:17:32,909 basehttp 5448 16160 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 09:17:32,926 basehttp 5448 12640 "GET /api/auth/profile/ HTTP/1.1" 200 124
+INFO 2025-08-07 09:17:33,082 basehttp 5448 16160 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:17:33,107 basehttp 5448 15004 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:17:33,112 basehttp 5448 12640 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:17:33,266 basehttp 5448 15004 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:17:42,324 basehttp 5448 15004 "OPTIONS /api/auth/logout/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:17:42,330 basehttp 5448 15004 "POST /api/auth/logout/ HTTP/1.1" 200 31
+INFO 2025-08-07 09:17:44,652 basehttp 5448 15004 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2025-08-07 09:17:46,081 basehttp 5448 15004 "POST /api/auth/login/ HTTP/1.1" 200 765
+INFO 2025-08-07 09:17:46,205 basehttp 5448 12640 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:17:46,224 basehttp 5448 16160 "GET /api/news/favorites/ HTTP/1.1" 200 2
+INFO 2025-08-07 09:17:46,224 basehttp 5448 15004 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:17:46,262 basehttp 5448 16160 "GET /api/news/categories/ HTTP/1.1" 200 444
+INFO 2025-08-07 09:18:21,436 basehttp 5448 16160 "OPTIONS /api/news/?category=Politics HTTP/1.1" 200 0
+INFO 2025-08-07 09:18:21,455 basehttp 5448 16160 "GET /api/news/?category=Politics HTTP/1.1" 200 5529
+WARNING 2025-08-07 09:18:21,472 log 5448 16160 Method Not Allowed: /api/news/favorites/
+WARNING 2025-08-07 09:18:21,473 basehttp 5448 16160 "POST /api/news/favorites/ HTTP/1.1" 405 41
+INFO 2025-08-07 09:21:34,990 basehttp 5448 16160 "POST /api/auth/logout/ HTTP/1.1" 200 31
